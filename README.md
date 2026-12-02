@@ -94,7 +94,8 @@ R–3–7 shells), in **one key or a random key** per question.
 - **Hints you control.** Role labels and colors on a given shape can be hidden, since
   they give the answer away; the chord's root on string 6/5 can be shown as a landmark
   after answering (default), while answering, or never; when tapping a chord tone, the
-  key's root is shown faded on that string as a point to count from.
+  key's root is shown faded as a point to count from, on string 6, 5 or 4 near the
+  chord where it can be (another string otherwise).
 - **Accidentals stand out.** ♯ and ♭ in key and chord names are colored, so E♭ and E
   differ at a glance.
 - **Help built in.** _Help & about_ explains getting started, the main ideas (roles,

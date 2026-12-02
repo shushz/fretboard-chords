@@ -60,8 +60,8 @@ export interface Preferences {
      */
     givenShapeRoles: boolean;
     /**
-     * Tap a chord tone (Name the tones): show the key's root on the asked string, faded,
-     * as a point to count from. A hint.
+     * Tap a chord tone (Name the tones): show the key's root, faded, as a point to count
+     * from: on a bass string (6, 5, 4) near the window where possible. A hint.
      */
     tapKeyRoot: boolean;
     /**

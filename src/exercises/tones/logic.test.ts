@@ -8,6 +8,7 @@ import {
   generateTonesQuestion,
   gradeLabels,
   gradeTapRole,
+  keyRootHint,
   roleChoices,
   roleFrets,
   tonesItem,
@@ -79,5 +80,33 @@ describe('mode 4: name the tones', () => {
   it('role choices', () => {
     expect(roleChoices(diatonicChord(fsm, 0))).toEqual(['R', 'b3', '3', 'b5', '5']);
     expect(roleChoices(diatonicChord(fsm, 4, true))).toContain('b7');
+  });
+});
+
+describe('key-root hint placement', () => {
+  // C major: C is at 8 on string 6, 3 on 5, 10 on 4, 5 on 3, 1 on 2, 8 on 1
+  const I = diatonicChord(parseKeyName('C')!, 0);
+  const at = (string: 1 | 2 | 3 | 4 | 5 | 6, start: number, width = 4) => ({
+    chord: I,
+    string,
+    window: { start, width },
+  });
+  it('prefers a bass string other than the asked one', () => {
+    expect(keyRootHint(at(3, 5), 15)).toEqual({ string: 6, fret: 8 });
+    expect(keyRootHint(at(6, 1), 15)).toEqual({ string: 5, fret: 3 });
+  });
+  it('breaks ties toward the lower string', () => {
+    expect(keyRootHint(at(4, 10), 15)).toEqual({ string: 6, fret: 8 });
+  });
+  it('falls back to strings 3–1 when no bass string has one near the window', () => {
+    expect(keyRootHint(at(5, 0, 2), 15)).toEqual({ string: 2, fret: 1 });
+  });
+  it('falls back to the asked string last', () => {
+    expect(keyRootHint(at(2, 0, 2), 2)).toEqual({ string: 2, fret: 1 });
+  });
+  it('is never on the asked string while another fits', () => {
+    for (const s of [1, 2, 3, 4, 5, 6] as const)
+      for (let start = 0; start <= 12; start++)
+        expect(keyRootHint(at(s, start), 15)!.string).not.toBe(s);
   });
 });

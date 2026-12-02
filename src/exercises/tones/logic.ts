@@ -142,3 +142,41 @@ export function gradeTapRole(q: TapRoleQuestion, s: StringNum, fret: number): bo
   const tone = q.chord.tones.find((t) => t.role === q.role)!;
   return pitchClassAt(s, fret) === pitchClass(tone.note);
 }
+
+/** How far from the question's window the key-root hint may sit and still "fit". */
+export const KEY_ROOT_SLACK = 2;
+
+/**
+ * Where to show the key's root as a reference when tapping a chord tone: on the bass
+ * strings you probably know best (6, then 5, then 4), not the asked string, at the fret
+ * nearest the window if it's within KEY_ROOT_SLACK of it; else on strings 3, 2, 1 the same
+ * way; else on the asked string, nearest the window (wherever that is).
+ */
+export function keyRootHint(
+  q: Pick<TapRoleQuestion, 'chord' | 'string' | 'window'>,
+  maxFret: number,
+): { string: StringNum; fret: number } | null {
+  const pc = pitchClass(q.chord.key.tonic);
+  const lo = q.window.start;
+  const hi = lo + q.window.width - 1;
+  const dist = (f: number) => (f < lo ? lo - f : f > hi ? f - hi : 0);
+  const nearest = (s: StringNum) => {
+    const fs = fretsForPitchClass(s, pc, maxFret);
+    return fs.length ? fs.reduce((a, b) => (dist(b) < dist(a) ? b : a)) : null;
+  };
+  for (const group of [
+    [6, 5, 4],
+    [3, 2, 1],
+  ] as StringNum[][]) {
+    let best: { string: StringNum; fret: number } | null = null;
+    for (const s of group) {
+      if (s === q.string) continue;
+      const f = nearest(s);
+      if (f === null || dist(f) > KEY_ROOT_SLACK) continue;
+      if (!best || dist(f) < dist(best.fret)) best = { string: s, fret: f };
+    }
+    if (best) return best;
+  }
+  const f = nearest(q.string);
+  return f === null ? null : { string: q.string, fret: f };
+}

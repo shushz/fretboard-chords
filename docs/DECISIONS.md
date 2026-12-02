@@ -522,3 +522,12 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - `ui/accidentals.tsx` wraps ♯ ♭ 𝄪 𝄫 in key/chord names (prompts, all feedback, Name the
   chord options, explorer heading) in `.acc`: its own color token `--acc` (magenta, chosen
   apart from the role colors and the blue accent), bold, 1.12em.
+
+## Key-root hint off the asked string (tap-root-bass)
+
+- Owner: show the hinted root preferably on a string other than the asked one, strings 6,
+  5, 4 first, others as a fallback.
+- `keyRootHint` (tones/logic.ts): on strings 6, 5, 4 (not the asked string), the key root
+  nearest the window if within 2 frets of it (nearest wins, ties to the lower string); else
+  the same on 3, 2, 1; else on the asked string, nearest the window. One faded root shown;
+  the board widens to include it.
