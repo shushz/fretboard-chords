@@ -135,7 +135,7 @@ export function PreferencesScreen() {
         />
         <Toggle
           label="Key root when tapping a chord tone"
-          hint="Hint in Name the tones (tap a tone): the key's root on the asked string, faded, as a point to count from"
+          hint="Hint in Name the tones (tap a tone): the key's root, faded, as a point to count from (on string 6, 5 or 4 near the chord where it can be)"
           checked={p.practice.tapKeyRoot}
           onChange={(v) => editPreferences((d) => void (d.practice.tapKeyRoot = v))}
         />
