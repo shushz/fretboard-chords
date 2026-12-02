@@ -38,7 +38,7 @@ export const MODES: ModeDef[] = [
     name: 'Name the tones',
     description: 'Label each note of a shape R / 3 / 5 / 7 — or tap a given chord tone',
     Runner: TonesRunner,
-    help: 'Label each note of a shown shape with its role (R, ♭3, 3, 5…), from the lowest string up. Or the reverse: “tap the ♭3 of V on string 2”. This builds the habit of knowing what every finger is playing.',
+    help: 'Label each note of a shown shape with its role (R, ♭3, 3, 5…), from the lowest string up. Or the reverse: “tap the ♭3 of V on string 2”, with the key’s root shown faded on that string as a point to count from (a hint you can turn off). This builds the habit of knowing what every finger is playing.',
     SetupExtras: TonesSetup,
   },
   {

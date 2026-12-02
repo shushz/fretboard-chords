@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Acc } from '../../ui/accidentals';
 import { strum } from '../../audio/engine';
 import { chordNumeral, chordSymbol } from '../../theory/chords';
 import { type Mode, formatKey, key } from '../../theory/keys';
@@ -74,10 +75,12 @@ export function ProgressionRunner(props: RunnerProps) {
         {strip}
         <div class="feedback correct" role="status">
           <div class="feedback-text">
-            <strong>
-              {results.filter((r) => r === true).length}/{results.length}
-            </strong>{' '}
-            chords found · {numerals.join(' – ')}
+            <Acc>
+              <strong>
+                {results.filter((r) => r === true).length}/{results.length}
+              </strong>{' '}
+              chords found · {numerals.join(' – ')}
+            </Acc>
           </div>
           <button
             type="button"

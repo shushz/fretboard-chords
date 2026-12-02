@@ -1,4 +1,7 @@
 import { BoardFrame } from '../../ui/BoardFrame';
+import { Acc } from '../../ui/accidentals';
+import { fretsForPitchClass } from '../../fretboard/tuning';
+import { pitchClass } from '../../theory/notes';
 import { clockNow } from '../answerClock';
 import { formatNote } from '../../theory/notes';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -114,10 +117,14 @@ function LabelView(props: RunnerProps & { q: LabelQuestion }) {
     <div class="runner">
       <div class="prompt">
         <div class="prompt-main">
-          Name the tones · {formatKey(q.chord.key)} {numeral}
+          <Acc>
+            Name the tones · {formatKey(q.chord.key)} {numeral}
+          </Acc>
         </div>
         <div class="prompt-sub">
-          {chordSymbol(q.chord, symbolOptions(p))} · {formatStringSet(q.region.stringSet)}
+          <Acc>
+            {chordSymbol(q.chord, symbolOptions(p))} · {formatStringSet(q.region.stringSet)}
+          </Acc>
         </div>
         {!done && current && (
           <div class="prompt-hint">What is the note on string {current.string}?</div>
@@ -201,7 +208,25 @@ function TapRoleView(props: RunnerProps & { q: TapRoleQuestion }) {
   const elapsed = useTimer();
   const vw = useBoardWidth();
   const maxFret = p.fretboard.fretRange;
-  const range = chooseVisibleRange(q.window, maxFret, vw);
+  // With the key-root hint, the board also shows the key root nearest the window (counting
+  // from one that's off screen wouldn't help).
+  const tonicFrets = p.practice.tapKeyRoot
+    ? fretsForPitchClass(q.string, pitchClass(q.chord.key.tonic), maxFret)
+    : [];
+  const lo = q.window.start;
+  const hi = lo + q.window.width - 1;
+  const dist = (f: number) => (f < lo ? lo - f : f > hi ? f - hi : 0);
+  const nearest = tonicFrets.length
+    ? tonicFrets.reduce((a, b) => (dist(b) < dist(a) ? b : a))
+    : null;
+  const view =
+    nearest === null
+      ? q.window
+      : {
+          start: Math.min(lo, nearest),
+          width: Math.max(hi, nearest) - Math.min(lo, nearest) + 1,
+        };
+  const range = chooseVisibleRange(view, maxFret, vw);
   const numeral = chordNumeral(q.chord, numeralOptions(p));
   const chordMidis = () => {
     const f = roleFrets(
@@ -233,6 +258,15 @@ function TapRoleView(props: RunnerProps & { q: TapRoleQuestion }) {
   };
 
   const markers: Marker[] = [];
+  // The key's root on the asked string, faded and named: a point to count from (a hint).
+  for (const f of tonicFrets)
+    if (f >= range.from && f <= range.to)
+      markers.push({
+        string: q.string,
+        fret: f,
+        kind: 'ghost',
+        label: formatNote(q.chord.key.tonic),
+      });
   if (ok !== null) {
     for (const f of roleFrets(
       q.chord,
@@ -267,10 +301,14 @@ function TapRoleView(props: RunnerProps & { q: TapRoleQuestion }) {
     <div class="runner">
       <div class="prompt">
         <div class="prompt-main">
-          Tap the {roleLabel(q.role, p)} of {numeral}
+          <Acc>
+            Tap the {roleLabel(q.role, p)} of {numeral}
+          </Acc>
         </div>
         <div class="prompt-sub">
-          {formatKey(q.chord.key)} · on string {q.string}
+          <Acc>
+            {formatKey(q.chord.key)} · on string {q.string}
+          </Acc>
         </div>
       </div>
       <BoardFrame>

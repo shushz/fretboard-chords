@@ -133,6 +133,12 @@ export function PreferencesScreen() {
           checked={p.practice.givenShapeRoles}
           onChange={(v) => editPreferences((d) => void (d.practice.givenShapeRoles = v))}
         />
+        <Toggle
+          label="Key root when tapping a chord tone"
+          hint="Hint in Name the tones (tap a tone): the key's root on the asked string, faded, as a point to count from"
+          checked={p.practice.tapKeyRoot}
+          onChange={(v) => editPreferences((d) => void (d.practice.tapKeyRoot = v))}
+        />
         <Segmented
           label="Root on string 6 / 5"
           value={p.fretboard.rootHint}

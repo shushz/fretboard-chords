@@ -1,4 +1,5 @@
 import { BoardFrame } from '../../ui/BoardFrame';
+import { Acc } from '../../ui/accidentals';
 import { clockNow } from '../answerClock';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { feedback, playNote, revealSound, strum } from '../../audio/engine';
@@ -144,9 +145,13 @@ export function SwitchRunner(props: RunnerProps) {
     <div class="runner">
       <div class="prompt">
         <div class="prompt-main">
-          {src} → {qualityName(q.def.to)}
+          <Acc>
+            {src} → {qualityName(q.def.to)}
+          </Acc>
         </div>
-        <div class="prompt-sub">{formatStringSet(q.region.stringSet)} · move one note</div>
+        <div class="prompt-sub">
+          <Acc>{formatStringSet(q.region.stringSet)} · move one note</Acc>
+        </div>
         {!result && (
           <div class="prompt-hint">
             {selected
