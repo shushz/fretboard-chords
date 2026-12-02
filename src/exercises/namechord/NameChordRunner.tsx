@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Acc } from '../../ui/accidentals';
 import { clockNow } from '../answerClock';
 import { feedback } from '../../audio/engine';
 import { chordNumeral, chordSymbol } from '../../theory/chords';
@@ -68,19 +69,21 @@ export function NameChordRunner(props: RunnerProps) {
     <div class="runner">
       <div class="prompt">
         <div class="prompt-main">
-          {q.direction === 'forward' ? (
-            <>
-              In {keyName}, what is {numeral}?
-            </>
-          ) : q.direction === 'degree' ? (
-            <>
-              In {keyName}, what chord is on the {ordinal(q.chord.degree)} degree?
-            </>
-          ) : (
-            <>
-              {symbol} is which degree in {keyName}?
-            </>
-          )}
+          <Acc>
+            {q.direction === 'forward' ? (
+              <>
+                In {keyName}, what is {numeral}?
+              </>
+            ) : q.direction === 'degree' ? (
+              <>
+                In {keyName}, what chord is on the {ordinal(q.chord.degree)} degree?
+              </>
+            ) : (
+              <>
+                {symbol} is which degree in {keyName}?
+              </>
+            )}
+          </Acc>
         </div>
       </div>
       <div class="choices" role="group" aria-label="Answers">
@@ -92,7 +95,7 @@ export function NameChordRunner(props: RunnerProps) {
             disabled={!!picked}
             onClick={() => pick(o)}
           >
-            {o}
+            <Acc>{o}</Acc>
           </button>
         ))}
       </div>

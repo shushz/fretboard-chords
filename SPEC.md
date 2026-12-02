@@ -230,7 +230,7 @@ An automatic, progress-based path for learners who'd rather not set up sessions.
   skipped and aren't reviewed.
 - **Targets**: each step lists targets (mode, major/minor, chord, string set, inversion,
   hints). A target is **solid** when its last 5 answers in any key have ≥ 4 right and a
-  median right-answer time ≤ 6 s (9 s for labeling tones; 8 s / 12 s with seventh chords). A step is **passed** when all its
+  median right-answer time ≤ 6 s (9 s for labeling tones, 10 s for tapping a chord tone, which is worked out rather than recalled; 8 s / 12 s with seventh chords). A step is **passed** when all its
   targets are solid; passing is remembered. Steps without hints count only answers given
   since the step opened. Answers from normal practice count too.
 - **Session mix** (20 questions, or the session length): about 60 % new (current step; the
@@ -307,7 +307,8 @@ device and included in the export/import. The Preferences screen is grouped:
   default window and width; allow one note outside the window; max span; left-handed; show note names / roles / fret numbers.
 - **Sevenths:** drop-2 4-string sets and/or 3-note shells.
 - **Practice:** show roles/colors on the shape a question gives you (hint, on); root on
-  string 6/5 as a hint: never / after answering (default) / while answering;
+  string 6/5 as a hint: never / after answering (default) / while answering; the key's
+  root on the asked string when tapping a chord tone (hint, on);
   session length, mastery thresholds, share of fresh items, tempo for the
   progression walk.
 - **Sound & look:** volume/mute, strum speed, theme (light/dark/system), role colors.

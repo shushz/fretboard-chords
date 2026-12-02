@@ -511,3 +511,14 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
   allowOutside; ± 2 for nearby modes and anchor strings) and shows a note. This replaces
   the "Right chord, but outside frets…" message in Find the chord (such taps no longer
   register); it remains for From the tonic / Progression walk beyond their 2-fret margin.
+
+## Tap a chord tone help; visible accidentals (tap-tone-help)
+
+- Owner: tapping a chord tone has to be worked out (key → chord → tone → string), unlike
+  the recall steps, and 6 s was too short; accidentals were easy to miss (E♭ vs E).
+- Key-root reference: `practice.tapKeyRoot` (on): the key's tonic on the asked string,
+  faded and named; the board widens to show the nearest one.
+- Guided solid time for tapping a tone: 10 s (12 s with sevenths).
+- `ui/accidentals.tsx` wraps ♯ ♭ 𝄪 𝄫 in key/chord names (prompts, all feedback, Name the
+  chord options, explorer heading) in `.acc`: its own color token `--acc` (magenta, chosen
+  apart from the role colors and the blue accent), bold, 1.12em.

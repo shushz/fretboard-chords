@@ -1,4 +1,5 @@
 import { BoardFrame } from '../BoardFrame';
+import { Acc } from '../accidentals';
 import { useMemo, useState } from 'preact/hooks';
 import { prefs } from '../../prefs/store';
 import { ANCHOR_STRINGS, numeralOptions, symbolOptions } from '../../prefs/model';
@@ -89,9 +90,11 @@ export function Explore() {
     <div class="explore">
       <div class="prompt">
         <div class="prompt-main">
-          {chordSymbol(chord, symbolOptions(p))}{' '}
-          {/* The key is in the Key picker below; repeating it ("F♯m · i in F♯m") was noise. */}
-          <span class="muted">· {chordNumeral(chord, numeralOptions(p))}</span>
+          <Acc>
+            {chordSymbol(chord, symbolOptions(p))}{' '}
+            {/* The key is in the Key picker below; repeating it ("F♯m · i in F♯m") was noise. */}
+            <span class="muted">· {chordNumeral(chord, numeralOptions(p))}</span>
+          </Acc>
         </div>
         <button
           type="button"
@@ -102,18 +105,20 @@ export function Explore() {
           ▶ Play
         </button>
         <div class="prompt-sub">
-          {chordToneName(chord, p)} ·{' '}
-          {voicings.length > 0 ? (
-            <>
-              {voicings.length} shape{voicings.length === 1 ? '' : 's'} here
-            </>
-          ) : (
-            <span class="no-fit" role="note">
-              No shape fits frets {formatWindow(win).replace('frets ', '')} on strings{' '}
-              {set.replace('-', '–')}
-              {nearest.length > 0 && <> — nearest at frets {nearest.join(' and ')} (faded)</>}
-            </span>
-          )}
+          <Acc>
+            {chordToneName(chord, p)} ·{' '}
+            {voicings.length > 0 ? (
+              <>
+                {voicings.length} shape{voicings.length === 1 ? '' : 's'} here
+              </>
+            ) : (
+              <span class="no-fit" role="note">
+                No shape fits frets {formatWindow(win).replace('frets ', '')} on strings{' '}
+                {set.replace('-', '–')}
+                {nearest.length > 0 && <> — nearest at frets {nearest.join(' and ')} (faded)</>}
+              </span>
+            )}
+          </Acc>
         </div>
       </div>
       <BoardFrame>

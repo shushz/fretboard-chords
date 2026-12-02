@@ -93,7 +93,10 @@ R–3–7 shells), in **one key or a random key** per question.
   strum when you're right, a muted thunk when you're not.
 - **Hints you control.** Role labels and colors on a given shape can be hidden, since
   they give the answer away; the chord's root on string 6/5 can be shown as a landmark
-  after answering (default), while answering, or never.
+  after answering (default), while answering, or never; when tapping a chord tone, the
+  key's root is shown faded on that string as a point to count from.
+- **Accidentals stand out.** ♯ and ♭ in key and chord names are colored, so E♭ and E
+  differ at a glance.
 - **Help built in.** _Help & about_ explains getting started, the main ideas (roles,
   numerals, string sets, inversions, anchors…) and every mode; each mode's setup has a
   short _How it works_.

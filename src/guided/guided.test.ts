@@ -14,6 +14,7 @@ import {
   retention,
   sanitizeGuided,
   skipStep,
+  solidMs,
   stepProgress,
   targetState,
 } from './progress';
@@ -382,5 +383,32 @@ describe('warm-up', () => {
       if (targetId(c.target) === targetId(step.targets[1])) missed++;
     }
     expect(missed).toBeGreaterThan(35); // mostly the one that's been going wrong
+  });
+});
+
+describe('time to count as solid', () => {
+  it('tapping a chord tone gets longer than recalling a shape', () => {
+    const tap: Target = {
+      mode: 'nameTones',
+      keyMode: 'major',
+      degree: 4,
+      stringSet: '2-4',
+      variant: 'tap',
+    };
+    const shape: Target = { mode: 'fromTonic', keyMode: 'major', degree: 4, stringSet: '2-4' };
+    expect(solidMs(tap)).toBe(10000);
+    expect(solidMs(shape)).toBe(6000);
+    // 8 s answers: solid for tapping a tone, not for a shape
+    const log = (t: Target) => [0, 1, 2, 3, 4].map((i) => answer(t, true, i, 8000));
+    expect(
+      targetState(
+        log(tap).map((e) => ({
+          ...e,
+          k: e.k.replace('|label', '|tap 3 s3').replace('|2-4|', '|*|'),
+        })),
+        tap,
+      ).solid,
+    ).toBe(true);
+    expect(targetState(log(shape), shape).solid).toBe(false);
   });
 });

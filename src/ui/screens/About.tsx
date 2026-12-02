@@ -189,7 +189,11 @@ export function About() {
           </li>
           <li>
             Hints too easy? In Preferences → Labels &amp; hints, hide the roles on the shape a
-            question shows you.
+            question shows you, or the faded key root when tapping a chord tone.
+          </li>
+          <li>
+            Sharps and flats in key and chord names are colored, so E♭ and E look different at a
+            glance.
           </li>
           <li>
             Spelling, the minor-key V, string sets and more are in{' '}

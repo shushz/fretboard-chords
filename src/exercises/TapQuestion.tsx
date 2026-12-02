@@ -23,6 +23,7 @@ import {
 import type { Preferences } from '../prefs/model';
 import { Fretboard, type Marker } from '../ui/Fretboard';
 import { FeedbackBar } from '../ui/Feedback';
+import { acc } from '../ui/accidentals';
 import { chooseVisibleRange } from '../ui/fretboardGeometry';
 import { noteMarker } from '../ui/markers';
 import { useBoardWidth } from '../ui/useViewport';
@@ -231,8 +232,8 @@ export function TapQuestion(props: TapQuestionProps) {
     <div class="runner">
       {props.before}
       <div class="prompt">
-        <div class="prompt-main">{props.prompt.main}</div>
-        {props.prompt.sub && <div class="prompt-sub">{props.prompt.sub}</div>}
+        <div class="prompt-main">{acc(props.prompt.main)}</div>
+        {props.prompt.sub && <div class="prompt-sub">{acc(props.prompt.sub)}</div>}
         {props.prompt.hint && <div class="prompt-hint">{props.prompt.hint}</div>}
         {outside && !grade && (
           <div class="outside-tap" aria-live="polite">

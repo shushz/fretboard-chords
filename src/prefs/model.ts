@@ -60,6 +60,11 @@ export interface Preferences {
      */
     givenShapeRoles: boolean;
     /**
+     * Tap a chord tone (Name the tones): show the key's root on the asked string, faded,
+     * as a point to count from. A hint.
+     */
+    tapKeyRoot: boolean;
+    /**
      * Find the chord: also tap the root on string 6 or 5 (the anchored variant). Not shown
      * in Preferences: it's the default for a new setup, set in the Find the chord setup.
      */
@@ -114,6 +119,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
     switchDom7: false,
     switchNameChord: false,
     givenShapeRoles: true,
+    tapKeyRoot: true,
     tapRoot: false,
   },
   sound: { volume: 0.8, muted: false, strumMs: 30 },

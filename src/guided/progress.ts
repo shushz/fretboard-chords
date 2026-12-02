@@ -19,12 +19,20 @@ export const SOLID_RIGHT = 4;
  * …with right answers this quick (median, ms). Labeling every note takes longer; seventh
  * chords have a fourth note.
  */
-export const SOLID_MS = { fretboard: 6000, label: 9000, seventh: 8000, seventhLabel: 12000 };
+export const SOLID_MS = {
+  fretboard: 6000,
+  label: 9000,
+  /** Tap a chord tone: worked out step by step (key → chord → tone → string), not recalled. */
+  tap: 10000,
+  seventh: 8000,
+  seventhLabel: 12000,
+};
 
 export function solidMs(t: Target): number {
   const label = t.mode === 'nameTones' && t.variant === 'label';
-  if (t.sevenths) return label ? SOLID_MS.seventhLabel : SOLID_MS.seventh;
-  return label ? SOLID_MS.label : SOLID_MS.fretboard;
+  const tap = t.mode === 'nameTones' && t.variant === 'tap';
+  if (t.sevenths) return label || tap ? SOLID_MS.seventhLabel : SOLID_MS.seventh;
+  return label ? SOLID_MS.label : tap ? SOLID_MS.tap : SOLID_MS.fretboard;
 }
 
 const TRIAD = new Set(['maj', 'min', 'dim', 'aug']);
