@@ -90,6 +90,8 @@ export interface TapQuestionProps {
    * on 6/5 once the chord is in); shown under the prompt. Null when nothing to say.
    */
   stillNeeded?: (taps: Taps) => string | null;
+  /** A lighter extra area on one string (the root on 6/5 in Find the chord). */
+  lane?: { string: StringNum; window: FretWindow };
 }
 
 export function TapQuestion(props: TapQuestionProps) {
@@ -260,6 +262,7 @@ export function TapQuestion(props: TapQuestionProps) {
           fromFret={range.from}
           toFret={range.to}
           region={props.region}
+          lane={props.lane}
           markers={markers}
           leftHanded={p.fretboard.leftHanded}
           showFretNumbers={p.fretboard.showFretNumbers}

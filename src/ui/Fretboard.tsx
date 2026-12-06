@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { readableTextOn } from './contrast';
-import type { Region } from '../fretboard/regions';
+import type { FretWindow, Region } from '../fretboard/regions';
 import { stringsOf, windowEnd } from '../fretboard/regions';
 import { FRET_MARKERS, STRINGS, type StringNum, isDoubleMarker } from '../fretboard/tuning';
 import {
@@ -51,6 +51,11 @@ export interface FretboardProps {
   region?: Region;
   /** Highlight these strings instead of the region's string set. */
   regionStrings?: readonly StringNum[];
+  /**
+   * A second, lighter area on one string (e.g. where the root on 6/5 counts in Find the
+   * chord), so a question that needs it looks different at once.
+   */
+  lane?: { string: StringNum; window: FretWindow };
   markers?: readonly Marker[];
   leftHanded?: boolean;
   showFretNumbers?: boolean;
@@ -85,6 +90,24 @@ export function Fretboard(props: FretboardProps) {
       const y = stringY(g, ss[0]) - REGION_PAD;
       const h = (ss.length - 1) * g.stringGap + 2 * REGION_PAD;
       regionRect = { x, y, w, h };
+    }
+  }
+
+  // The lane: one string's band, clipped to the visible frets.
+  let laneRect: { x: number; y: number; w: number; h: number } | null = null;
+  if (props.lane) {
+    const lo = Math.max(props.lane.window.start, fromFret);
+    const hi = Math.min(windowEnd(props.lane.window), toFret);
+    if (lo <= hi) {
+      const a = fretCell(g, lo);
+      const b = fretCell(g, hi);
+      const x = Math.min(a.x, b.x);
+      laneRect = {
+        x,
+        y: stringY(g, props.lane.string) - REGION_PAD,
+        w: Math.max(a.x + a.w, b.x + b.w) - x,
+        h: 2 * REGION_PAD,
+      };
     }
   }
 
@@ -123,6 +146,16 @@ export function Fretboard(props: FretboardProps) {
               height={regionRect.h}
               rx="8"
               fill="black"
+            />
+          )}
+          {laneRect && (
+            <rect
+              x={laneRect.x}
+              y={laneRect.y}
+              width={laneRect.w}
+              height={laneRect.h}
+              rx="8"
+              fill="#555"
             />
           )}
         </mask>
@@ -185,6 +218,17 @@ export function Fretboard(props: FretboardProps) {
             height={regionRect.h}
             rx="8"
           />
+          {laneRect && (
+            <rect
+              class="fb-lane"
+              data-testid={`lane-${props.lane!.string}`}
+              x={laneRect.x}
+              y={laneRect.y}
+              width={laneRect.w}
+              height={laneRect.h}
+              rx="8"
+            />
+          )}
         </>
       )}
       {/* Fret position markers (drawn above the dimming so they stay readable) */}

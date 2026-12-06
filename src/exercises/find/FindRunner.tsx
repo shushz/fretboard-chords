@@ -75,6 +75,18 @@ export function FindRunner(props: RunnerProps) {
       region={q.region}
       hints={hints}
       requiredStrings={requiredStrings(q)}
+      // Where the root on 6/5 can count (window ± 2), lightly marked.
+      lane={
+        q.anchorString
+          ? {
+              string: q.anchorString,
+              window: {
+                start: Math.max(0, q.region.window.start - 2),
+                width: q.region.window.width + 2 + Math.min(2, q.region.window.start),
+              },
+            }
+          : undefined
+      }
       stillNeeded={(taps) =>
         // The chord is in but the root isn't: nothing is checked until it is.
         q.anchorString &&
