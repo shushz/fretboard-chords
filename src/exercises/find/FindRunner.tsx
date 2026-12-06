@@ -66,7 +66,7 @@ export function FindRunner(props: RunnerProps) {
         main: `${formatKey(q.chord.key)} · ${numeral}`,
         sub: `${formatStringSet(q.region.stringSet)} · ${formatWindow(q.region.window)}`,
         hint: q.anchorString
-          ? `Tap the root on string ${q.anchorString}, then the chord on ${q.region.stringSet.replace('-', '–')}`
+          ? `Tap the chord on ${q.region.stringSet.replace('-', '–')} and its root on string ${q.anchorString}`
           : q.inversion
             ? `In ${inversionName(q.inversion)} (${BASS_NOTE[q.inversion]} at the bottom).`
             : undefined,
@@ -75,6 +75,14 @@ export function FindRunner(props: RunnerProps) {
       region={q.region}
       hints={hints}
       requiredStrings={requiredStrings(q)}
+      stillNeeded={(taps) =>
+        // The chord is in but the root isn't: nothing is checked until it is.
+        q.anchorString &&
+        !taps.has(q.anchorString) &&
+        stringsOf(q.region.stringSet).every((s) => taps.has(s))
+          ? `Now the root on string ${q.anchorString}: the answer is checked once it's in`
+          : null
+      }
       grade={(taps) => {
         const g = gradeFind(q, taps, maxFret);
         // The right chord in another shape, when one shape was asked for.

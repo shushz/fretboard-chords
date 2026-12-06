@@ -85,6 +85,11 @@ export interface TapQuestionProps {
   /** Advance automatically this long after a correct answer. */
   autoNextMs?: number;
   nextLabel?: string;
+  /**
+   * What's still needed before the answer is checked, given the taps so far (e.g. the root
+   * on 6/5 once the chord is in); shown under the prompt. Null when nothing to say.
+   */
+  stillNeeded?: (taps: Taps) => string | null;
 }
 
 export function TapQuestion(props: TapQuestionProps) {
@@ -225,6 +230,8 @@ export function TapQuestion(props: TapQuestionProps) {
     for (const [s, f] of taps) add({ string: s, fret: f, kind: 'tap' });
   }
 
+  // In place of the hint: what's still needed before the answer is checked.
+  const needed = !grade && !outside ? (props.stillNeeded?.(taps) ?? null) : null;
   const view = props.view ?? props.region.window;
   const range = chooseVisibleRange(view, maxFret, vw);
 
@@ -234,7 +241,13 @@ export function TapQuestion(props: TapQuestionProps) {
       <div class="prompt">
         <div class="prompt-main">{acc(props.prompt.main)}</div>
         {props.prompt.sub && <div class="prompt-sub">{acc(props.prompt.sub)}</div>}
-        {props.prompt.hint && <div class="prompt-hint">{props.prompt.hint}</div>}
+        {needed ? (
+          <div class="prompt-hint still-needed" aria-live="polite">
+            {needed}
+          </div>
+        ) : (
+          props.prompt.hint && <div class="prompt-hint">{props.prompt.hint}</div>
+        )}
         {outside && !grade && (
           <div class="outside-tap" aria-live="polite">
             That tap is outside {formatWindow(props.region.window)}: only taps in or next to the

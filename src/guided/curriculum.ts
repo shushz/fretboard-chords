@@ -231,7 +231,7 @@ function challenges(
       t(
         'challenge-root',
         'Challenge: tap the root too',
-        'Find the chord and also its root on string 6 or 5, the bass note you know best.',
+        'Find the chord and also its root on string 6 or 5, the bass note you know best: the answer is checked once both are in.',
         targets('find', keyMode, degrees, s, { anchor: true }),
         { optional: true },
       ),
