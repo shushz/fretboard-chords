@@ -18,9 +18,18 @@ export function canAnchor(v: Voicing, s: AnchorString): boolean {
 }
 
 /**
+ * Can one hand hold root `fret` with voicing `v`: their fretted notes within `maxSpan`
+ * frets (inclusive, as for shapes)? Open strings need no finger and don't count.
+ */
+export function inReach(v: Voicing, fret: number, maxSpan: number): boolean {
+  const frets = [fret, ...v.notes.map((n) => n.fret)].filter((f) => f > 0);
+  return !frets.length || Math.max(...frets) - Math.min(...frets) + 1 <= maxSpan;
+}
+
+/**
  * Nearest root of `chord` on string `s` to voicing `v` (SPEC §4.1). With `window`,
- * the anchor must lie within the window ± `slack` frets (default 2). Ties prefer the
- * lower fret.
+ * the anchor must lie within the window ± `slack` frets (default 2); with `maxSpan`, in
+ * reach of the shape (`inReach`). Ties prefer the lower fret.
  */
 export function nearestAnchor(
   chord: Chord,
@@ -29,6 +38,7 @@ export function nearestAnchor(
   maxFret: number,
   window?: FretWindow,
   slack = 2,
+  maxSpan?: number,
 ): Anchor | null {
   if (!canAnchor(v, s)) return null;
   const root = chord.tones[0];
@@ -38,6 +48,7 @@ export function nearestAnchor(
     if (window && (f < window.start - slack || f > window.start + window.width - 1 + slack)) {
       continue;
     }
+    if (maxSpan !== undefined && !inReach(v, f, maxSpan)) continue;
     const d = Math.abs(f - center);
     if (!best || d < best.distance) {
       best = { note: { ...fretted(s as StringNum, f), tone: root, role: 'R' }, distance: d };
@@ -58,11 +69,12 @@ export function pairAnchors(
   strings: readonly AnchorString[],
   maxFret: number,
   window?: FretWindow,
+  maxSpan?: number,
 ): AnchoredVoicing[] {
   const out: AnchoredVoicing[] = [];
   for (const v of voicings) {
     for (const s of strings) {
-      const a = nearestAnchor(chord, v, s, maxFret, window);
+      const a = nearestAnchor(chord, v, s, maxFret, window, 2, maxSpan);
       if (a) out.push({ voicing: v, anchor: a });
     }
   }

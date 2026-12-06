@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Find the chord, F♯m i on strings 1–3, frets 5–9: the nearby bass root is string 5, fret 9. */
+/**
+ * Find the chord, F♯m i on strings 2–4, frets 5–9: the shape at 6–7 and the root in reach on
+ * string 5, fret 9.
+ */
 async function startFind(page: Page) {
   await page.getByRole('button', { name: /^Practice/ }).click();
   await page.getByRole('radio', { name: /^Find the chord/ }).click();
@@ -11,10 +14,10 @@ async function startFind(page: Page) {
       .getByRole('button', { name: n, exact: true });
     if ((await b.getAttribute('aria-pressed')) === 'true') await b.click();
   }
-  const two = page.getByRole('group', { name: 'Strings' }).getByRole('button', { name: '2–4' });
-  if ((await two.getAttribute('aria-pressed')) === 'true') await two.click();
+  const one = page.getByRole('group', { name: 'Strings' }).getByRole('button', { name: '1–3' });
+  if ((await one.getAttribute('aria-pressed')) === 'true') await one.click();
   await page.getByRole('button', { name: /^Start/ }).click();
-  await expect(page.locator('.prompt-sub')).toHaveText('strings 1–3 · frets 5–9');
+  await expect(page.locator('.prompt-sub')).toHaveText('strings 2–4 · frets 5–9');
 }
 
 /** Change the hint in Preferences and come back to Home, as a user would. */

@@ -156,7 +156,7 @@ describe('find the chord', () => {
             expect(windowEnd(w)).toBeGreaterThanOrEqual(start + 4);
             expectValidVoicings(q!.valid, w.start, windowEnd(w));
             for (const v of q!.valid) {
-              expect(gradeFind(q!, taps(v), 15).correct, where).toBe(true);
+              expect(gradeFind(q!, taps(v), 15, 4).correct, where).toBe(true);
               for (let i = 0; i < v.notes.length; i++) {
                 const t = nudge(v, i);
                 const stillValid = q!.valid.some(
@@ -168,7 +168,7 @@ describe('find the chord', () => {
                         .sort((a, b) => b.string - a.string),
                     }),
                 );
-                expect(gradeFind(q!, t, 15).correct, where).toBe(stillValid);
+                expect(gradeFind(q!, t, 15, 4).correct, where).toBe(stillValid);
               }
             }
           }
@@ -205,7 +205,7 @@ describe('find the chord', () => {
           const q = generateFindQuestion(cfg, { ...opts(P), rand })!;
           expect(q.anchorString).not.toBeNull();
           expect(requiredStrings(q)).toContain(q.anchorString);
-          expect(anchorFrets(q, q.anchorString!, 15).length).toBeGreaterThan(0);
+          expect(anchorFrets(q, q.anchorString!, 15, 4).length).toBeGreaterThan(0);
         }
       }
     }

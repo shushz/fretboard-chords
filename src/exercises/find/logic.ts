@@ -3,6 +3,7 @@ import { type DiatonicChord, diatonicChord } from '../../theory/chords';
 import type { HarmonyOptions } from '../../theory/chords';
 import { keyToAscii } from '../../theory/keys';
 import { type Region, stringsOf, windowEnd } from '../../fretboard/regions';
+import { canAnchor, inReach } from '../../fretboard/anchors';
 import { type StringNum, fretsForPitchClass } from '../../fretboard/tuning';
 import { pitchClass } from '../../theory/notes';
 import {
@@ -63,15 +64,22 @@ export function anchorCandidates(region: Region, allowed: readonly (5 | 6)[]): (
   return allowed.filter((s) => s > lowest);
 }
 
-/** Root frets on `s` within window ± 2 (SPEC §4.1). */
+/**
+ * Root frets on `s` within window ± 2 (SPEC §4.1) that one hand can hold with at least
+ * one of the question's shapes (`maxSpan`, as for shapes).
+ */
 export function anchorFrets(
-  q: Pick<FindQuestion, 'chord' | 'region'>,
+  q: Pick<FindQuestion, 'chord' | 'region' | 'valid'>,
   s: 5 | 6,
   maxFret: number,
+  maxSpan: number,
 ): number[] {
   const w = q.region.window;
   return fretsForPitchClass(s, pitchClass(q.chord.root), maxFret).filter(
-    (f) => f >= w.start - 2 && f <= windowEnd(w) + 2,
+    (f) =>
+      f >= w.start - 2 &&
+      f <= windowEnd(w) + 2 &&
+      q.valid.some((v) => canAnchor(v, s) && inReach(v, f, maxSpan)),
   );
 }
 
@@ -88,25 +96,33 @@ export function generateFindQuestion(cfg: PracticeConfig, o: GenerateOptions): F
       const inv = cfg.inversion;
       const valid = inv ? all.filter((v) => v.inversion === inv) : all;
       if (!valid.length) continue;
+      // With the root on 6/5: only shapes a hand can hold together with a root there.
+      const anchorable = (s: 5 | 6) =>
+        valid.filter(
+          (v) =>
+            anchorFrets({ chord, region, valid: [v] }, s, o.voicing.maxFret, o.voicing.maxSpan)
+              .length > 0,
+        );
       let anchorOpts: (5 | 6 | null)[] = [null];
       if (cfg.tapRoot) {
         const a = anchorCandidates(region, cfg.anchorStrings).filter(
-          (s) => anchorFrets({ chord, region }, s, o.voicing.maxFret).length > 0,
+          (s) => anchorable(s).length > 0,
         );
         if (a.length === 0) continue;
         anchorOpts = a;
       }
       for (const anchorString of anchorOpts) {
+        const shapes = anchorString ? anchorable(anchorString) : valid;
         const q: FindQuestion = inv
           ? {
               chord,
               region,
-              valid,
+              valid: shapes,
               anchorString,
               inversion: inv,
               otherShapes: all.filter((v) => v.inversion !== inv),
             }
-          : { chord, region, valid, anchorString };
+          : { chord, region, valid: shapes, anchorString };
         cands.push({ q, item: findItem(q) });
       }
     }
@@ -155,7 +171,13 @@ export interface FindGrade {
   wrong: FrettedNote[];
 }
 
-export function gradeFind(q: FindQuestion, taps: Taps, maxFret: number): FindGrade {
+/** `maxSpan`: the root on 6/5 must be in reach of the tapped shape (as for shapes). */
+export function gradeFind(
+  q: FindQuestion,
+  taps: Taps,
+  maxFret: number,
+  maxSpan: number,
+): FindGrade {
   const setStrings = stringsOf(q.region.stringSet);
   const triad = setStrings.filter((s) => taps.has(s)).map((s) => fretted(s, taps.get(s)!));
   const matched = triad.length === setStrings.length ? matchVoicing(triad, q.valid) : null;
@@ -163,7 +185,10 @@ export function gradeFind(q: FindQuestion, taps: Taps, maxFret: number): FindGra
   const wrong: FrettedNote[] = matched ? [] : triad;
   if (q.anchorString) {
     const f = taps.get(q.anchorString);
-    anchorOk = f !== undefined && anchorFrets(q, q.anchorString, maxFret).includes(f);
+    anchorOk =
+      f !== undefined &&
+      anchorFrets(q, q.anchorString, maxFret, maxSpan).includes(f) &&
+      (!matched || inReach(matched, f, maxSpan));
     if (!anchorOk && f !== undefined) wrong.push(fretted(q.anchorString, f));
   }
   return { correct: matched !== null && anchorOk !== false, matched, anchorOk, wrong };

@@ -70,7 +70,14 @@ export function Explore() {
   }
   for (const v of voicings) for (const n of v.notes) put(noteMarker(n, 'shown', p));
   if (p.fretboard.rootHint !== 'never') {
-    for (const a of pairAnchors(chord, voicings, ANCHOR_STRINGS, maxFret, win)) {
+    for (const a of pairAnchors(
+      chord,
+      voicings,
+      ANCHOR_STRINGS,
+      maxFret,
+      win,
+      p.fretboard.maxSpan,
+    )) {
       if (
         !markers.some((m) => m.string === a.anchor.note.string && m.fret === a.anchor.note.fret)
       ) {
