@@ -474,6 +474,15 @@ input {
   fill: var(--dim);
   pointer-events: none;
 }
+.fb-lane {
+  fill: none;
+  stroke: var(--region);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+  opacity: 0.8;
+  pointer-events: none;
+}
 .fb-region {
   fill: none;
   stroke: var(--region);

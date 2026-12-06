@@ -539,3 +539,9 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - `TapQuestion.stillNeeded(taps)`: replaces the hint line while something is still needed
   (bold, live region). Find uses it once the chord strings are in and the root isn't.
 - Hint reworded to "Tap the chord on 2–4 and its root on string 5" (any order already worked).
+
+## Root string lane (fix-root-string-highlight)
+
+- Owner: highlight the root string lightly so the anchored question is obviously different.
+- `Fretboard.lane`: one string over the frets where the root counts (window ± 2), partly
+  undimmed and outlined with a thinner dotted line than the region's dashes.

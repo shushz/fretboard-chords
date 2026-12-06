@@ -54,3 +54,4 @@
 - Tap a chord tone: the key's root is shown faded on the asked string as a point to count from (hint, on by default, in Labels & hints); guided practice allows 10 s for it to count as solid. Sharps and flats in key and chord names are colored and a little larger.
 - Tap a chord tone: the key-root hint is shown on another string, preferably 6, 5 or 4 near the chord, instead of the asked string.
 - Find the chord with the root on 6/5 (and its guided challenge): the hint says the root and chord can be tapped in any order, and once the chord is in without the root it says the root is still needed, instead of seemingly doing nothing.
+- Find the chord with the root on 6/5: the root string is lightly marked (a dotted lane where the root counts), so the question looks different from a plain one at a glance.

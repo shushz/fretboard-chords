@@ -27,6 +27,7 @@ test('find the chord: correct, wrong, summary', async ({ page }) => {
   await expect(page.locator('.prompt-main')).toHaveText('F♯m · i');
   await expect(page.locator('.prompt-sub')).toHaveText('strings 1–3 · frets 5–9');
   await shot(page, 'm06-question');
+  await expect(page.locator('.fb-lane')).toHaveCount(0); // no root string to mark
 
   // Correct answer: SPEC example
   await tap(page, 1, 5);
@@ -64,6 +65,8 @@ test('anchored variant asks for the root on string 6/5', async ({ page }) => {
   const s = (await hint.textContent())!.includes('string 5') ? 5 : 6;
   // F#m on 2–4 in 5–9: 4:7, 3:6, 2:7; root on 5 at 9, on 6 at... 2/14 (outside ±2) → only 5 possible
   expect(s).toBe(5);
+  // the root string is marked, so the question looks different from a plain one
+  await expect(page.getByTestId('lane-5')).toBeVisible();
   // chord first: nothing is checked yet, and the app says the root is still needed
   await tap(page, 4, 7);
   await tap(page, 3, 6);
