@@ -60,14 +60,19 @@ test('anchored variant asks for the root on string 6/5', async ({ page }) => {
   await page.getByRole('switch', { name: /Also tap the root/ }).check();
   await page.getByRole('button', { name: /^Start/ }).click();
   const hint = page.locator('.prompt-hint');
-  await expect(hint).toContainText('Tap the root on string');
+  await expect(hint).toContainText('and its root on string');
   const s = (await hint.textContent())!.includes('string 5') ? 5 : 6;
   // F#m on 2–4 in 5–9: 4:7, 3:6, 2:7; root on 5 at 9, on 6 at... 2/14 (outside ±2) → only 5 possible
   expect(s).toBe(5);
-  await tap(page, 5, 9);
+  // chord first: nothing is checked yet, and the app says the root is still needed
   await tap(page, 4, 7);
   await tap(page, 3, 6);
   await tap(page, 2, 7);
+  await expect(page.locator('.still-needed')).toContainText('Now the root on string 5');
+  await shot(page, 'm06-still-needed');
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await tap(page, 5, 9);
   await expect(page.getByRole('status')).toContainText('Correct');
+  await expect(page.locator('.still-needed')).toHaveCount(0);
   await shot(page, 'm06-anchored');
 });

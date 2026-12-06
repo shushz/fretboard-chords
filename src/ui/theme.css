@@ -1411,6 +1411,9 @@ input {
 .guided-kind.warmup {
   color: var(--good);
 }
+.still-needed {
+  font-weight: 700;
+}
 .outside-tap {
   margin-top: 4px;
   color: var(--muted);

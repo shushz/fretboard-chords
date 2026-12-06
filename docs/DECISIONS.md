@@ -531,3 +531,11 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
   nearest the window if within 2 frets of it (nearest wins, ties to the lower string); else
   the same on 3, 2, 1; else on the asked string, nearest the window. One faded root shown;
   the board widens to include it.
+
+## Root still needed (fix-root-tap-nudge)
+
+- Owner report: on the guided "tap the root too" step, tapping the chord seemed to do
+  nothing. The answer waits for the root on 6/5 as well; nothing said so after the chord.
+- `TapQuestion.stillNeeded(taps)`: replaces the hint line while something is still needed
+  (bold, live region). Find uses it once the chord strings are in and the root isn't.
+- Hint reworded to "Tap the chord on 2–4 and its root on string 5" (any order already worked).
