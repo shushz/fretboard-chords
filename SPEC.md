@@ -145,7 +145,9 @@ Each fretted note in a voicing carries its role.
 A memory anchor ties an upper-string triad to the familiar root on string 6 or 5.
 
 - **Anchored voicing** = a triad on 1–3 or 2–4 plus the chord root on string 6
-  (or 5), within the fret window ± 2 frets. Typical: 2–4 triad + root on 6
+  (or 5), within the fret window ± 2 frets and in reach of the triad: the root and the
+  triad's fretted notes span at most the max span (§3, default 4 frets; open strings
+  don't count). Typical: 2–4 triad + root on 6
   (strings 6, 4, 3, 2 with string 5 muted), or 1–3 triad + root on 5 or 6.
 - The engine pairs every upper-string voicing with its nearest 6th- and 5th-string roots.
 - The anchor is shown as a hint (Preferences → Labels & hints, "Root on string 6 / 5"):

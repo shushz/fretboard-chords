@@ -50,7 +50,7 @@ export function FindRunner(props: RunnerProps) {
   const hints =
     rootHint === 'during' && !q.anchorString
       ? anchorCandidates(q.region, ANCHOR_STRINGS).flatMap((s) =>
-          anchorFrets(q, s, maxFret).map((f) => ({
+          anchorFrets(q, s, maxFret, p.fretboard.maxSpan).map((f) => ({
             ...fretted(s, f),
             tone: q.chord.tones[0],
             role: 'R' as const,
@@ -96,7 +96,7 @@ export function FindRunner(props: RunnerProps) {
           : null
       }
       grade={(taps) => {
-        const g = gradeFind(q, taps, maxFret);
+        const g = gradeFind(q, taps, maxFret, p.fretboard.maxSpan);
         // The right chord in another shape, when one shape was asked for.
         const set = stringsOf(q.region.stringSet);
         const otherShape =
@@ -111,7 +111,9 @@ export function FindRunner(props: RunnerProps) {
         const shown = g.matched ? [g.matched] : q.valid;
         const strings = q.anchorString ? [q.anchorString] : ANCHOR_STRINGS;
         const ghosts = anchorWanted
-          ? pairAnchors(q.chord, shown, strings, maxFret, q.region.window).map((a) => a.anchor.note)
+          ? pairAnchors(q.chord, shown, strings, maxFret, q.region.window, p.fretboard.maxSpan).map(
+              (a) => a.anchor.note,
+            )
           : [];
         const anchorTap = q.anchorString ? taps.get(q.anchorString) : undefined;
         return {

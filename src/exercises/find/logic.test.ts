@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_PREFERENCES } from '../../prefs/model';
 import { parseKeyName } from '../../theory/keys';
 import { defaultConfig, voicingOptions } from '../config';
-import { applyTap, gradeFind, generateFindQuestion, isComplete, requiredStrings } from './logic';
+import {
+  anchorFrets,
+  applyTap,
+  gradeFind,
+  generateFindQuestion,
+  isComplete,
+  requiredStrings,
+} from './logic';
+import { inReach } from '../../fretboard/anchors';
 import type { StringNum } from '../../fretboard/tuning';
 
 const p = DEFAULT_PREFERENCES;
@@ -55,10 +63,10 @@ describe('find the chord', () => {
     expect(taps.has(4)).toBe(false);
     taps = applyTap(q, taps, 2, 7);
     expect(isComplete(q, taps)).toBe(true);
-    const g = gradeFind(q, taps, 15);
+    const g = gradeFind(q, taps, 15, 4);
     expect(g.correct).toBe(true);
     expect(g.matched?.inversion).toBe('second');
-    const wrong = gradeFind(q, applyTap(q, taps, 2, 6), 15);
+    const wrong = gradeFind(q, applyTap(q, taps, 2, 6), 15, 4);
     expect(wrong.correct).toBe(false);
     expect(wrong.wrong).toHaveLength(3);
     // tapping again removes
@@ -83,10 +91,10 @@ describe('find the chord', () => {
     ]);
     expect(isComplete(q, taps)).toBe(false);
     taps = applyTap(q, taps, 5, 9); // F# on string 5
-    const g = gradeFind(q, taps, 15);
+    const g = gradeFind(q, taps, 15, 4);
     expect(g.anchorOk).toBe(true);
     expect(g.correct).toBe(true);
-    const bad = gradeFind(q, applyTap(q, taps, 5, 7), 15);
+    const bad = gradeFind(q, applyTap(q, taps, 5, 7), 15, 4);
     expect(bad.anchorOk).toBe(false);
     expect(bad.correct).toBe(false);
   });
@@ -97,5 +105,61 @@ describe('find the chord', () => {
       tapRoot: true,
     };
     expect(generateFindQuestion(cfg, opts())).toBeNull();
+  });
+});
+
+describe('the root on 6/5 must be in reach of the shape', () => {
+  const C = parseKeyName('C')!;
+  // ii = Dm, frets 12–16 on 2–4: the shape at 4:15 (F), 3:14 (A), 2:15 (D); the D on
+  // string 6 at 10 is within the window ± 2 but 6 frets from the shape's far end.
+  const cfg = (anchorStrings: (5 | 6)[]) => ({
+    ...defaultConfig('find', C, p),
+    degrees: [1 as const],
+    stringSets: ['2-4' as const],
+    window: { start: 12, width: 5 },
+    tapRoot: true,
+    anchorStrings,
+  });
+  it('a root too far from every shape is never asked', () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const q = generateFindQuestion(cfg([6]), opts(seeded(seed)));
+      expect(q).toBeNull();
+    }
+  });
+  it('inReach: fretted notes within maxSpan; open strings are free', () => {
+    const v = generateFindQuestion({ ...cfg([5]), tapRoot: false }, opts())!.valid.find((x) =>
+      x.notes.some((n) => n.string === 4 && n.fret === 15),
+    )!;
+    expect(inReach(v, 10, 4)).toBe(false);
+    expect(inReach(v, 12, 4)).toBe(true);
+    expect(inReach(v, 0, 4)).toBe(true);
+  });
+  it('grading: the reported case (shape at 14–15, root at 10 on string 6) is wrong', () => {
+    const plain = generateFindQuestion({ ...cfg([6]), tapRoot: false }, opts())!;
+    const v = plain.valid.find((x) => x.notes.some((n) => n.string === 4 && n.fret === 15))!;
+    const q = { ...plain, valid: [v], anchorString: 6 as const };
+    const taps = new Map<StringNum, number>([
+      ...v.notes.map((n) => [n.string, n.fret] as const),
+      [6, 10],
+    ]);
+    expect(gradeFind(q, taps, 15, 4).anchorOk).toBe(false);
+  });
+  it('every shape of an anchored question can take a root in reach', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      const q = generateFindQuestion(
+        { ...cfg([5, 6]), window: { start: 1 + (seed % 10), width: 5 } },
+        opts(seeded(seed)),
+      );
+      if (!q) continue;
+      for (const v of q.valid) {
+        const roots = anchorFrets({ ...q, valid: [v] }, q.anchorString!, 15, 4);
+        expect(roots.length).toBeGreaterThan(0);
+        const taps = new Map<StringNum, number>([
+          ...v.notes.map((n) => [n.string, n.fret] as const),
+          [q.anchorString!, roots[0]],
+        ]);
+        expect(gradeFind(q, taps, 15, 4).correct).toBe(true);
+      }
+    }
   });
 });

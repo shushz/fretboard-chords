@@ -545,3 +545,13 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - Owner: highlight the root string lightly so the anchored question is obviously different.
 - `Fretboard.lane`: one string over the frets where the root counts (window ± 2), partly
   undimmed and outlined with a thinner dotted line than the region's dashes.
+
+## Root on 6/5 in reach of the shape (fix-anchor-reach)
+
+- Owner: ii in C, triad at frets 14–15 with the root at 10 on string 6: "technically
+  correct, nobody would play it like that". The root only had to be within the window ± 2.
+- Reuse `fretboard.maxSpan` (default 4) rather than a new preference: root + triad is one
+  grip, held to the same span as a shape. Open strings need no finger and don't count.
+- Anchored questions only keep the shapes that can take such a root (on a miss, only
+  playable grips are revealed); a root must also suit the tapped shape; hints after
+  answering and the explorer use the same rule.
