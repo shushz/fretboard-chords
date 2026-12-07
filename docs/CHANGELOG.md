@@ -56,3 +56,4 @@
 - Find the chord with the root on 6/5 (and its guided challenge): the hint says the root and chord can be tapped in any order, and once the chord is in without the root it says the root is still needed, instead of seemingly doing nothing.
 - Find the chord with the root on 6/5: the root string is lightly marked (a dotted lane where the root counts), so the question looks different from a plain one at a glance.
 - Root on 6/5 (Find the chord, its guided challenge, the root hint and the explorer): the root must be in reach of the shape, within the max span (4 frets by default), so a root several frets from the triad no longer counts or gets asked.
+- Fix: guided practice (and reviews) could show an empty question when Find the chord came right after a question of another kind; each kind now only avoids repeating its own previous question.
