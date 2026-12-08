@@ -100,8 +100,12 @@ body {
   color: var(--text);
   -webkit-tap-highlight-color: transparent;
 }
+/* Fill the screen at its smallest (browser toolbars shown): with the dynamic height, a page
+   opened while the toolbar was hidden became a toolbar taller than the screen once it
+   came back, and could be scrolled for no reason. */
 body {
-  min-height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 button,
 select,
@@ -113,7 +117,8 @@ input {
 .app {
   max-width: 1200px;
   margin: 0 auto;
-  min-height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
