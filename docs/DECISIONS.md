@@ -555,3 +555,12 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - Anchored questions only keep the shapes that can take such a root (on a miss, only
   playable grips are revealed); a root must also suit the tapped shape; hints after
   answering and the explorer use the same rule.
+
+## Previous question per mode (fix-mixed-previous)
+
+- Owner report: an empty question in guided practice, twice. Reproduced by an automated
+  walkthrough at step 16: `TypeError: Cannot read properties of undefined (reading
+'degree')` in `generateFindQuestion`. Practice kept one "previous question" for all
+  modes; after a progression question, Find read `previous.chord.degree` from it.
+- Practice now keeps one slot per mode (`exercises/previous.ts`), so each generator only
+  sees its own question type. Guided practice and reviews are the sessions that mix modes.

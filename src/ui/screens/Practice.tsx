@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { previousOf } from '../../exercises/previous';
 import { prefs } from '../../prefs/store';
 import { answerLog, countReview, families, retireItem, stats } from '../../progress/store';
 import { dueFamilies } from '../../progress/families';
@@ -166,7 +167,11 @@ export function Practice() {
     },
     [],
   );
-  const prev = useRef<unknown>(null);
+  /**
+   * The previous question of each mode (not asked again right away). Per mode: guided
+   * practice and reviews mix modes, and each generator reads its own question type.
+   */
+  const prevByMode = useRef(new Map<string, { current: unknown }>());
   const prevKey = useRef<Key | null>(null);
   /** Window start each drilled item last had in this session (a repeat goes elsewhere). */
   const drillStarts = useRef(new Map<string, number>());
@@ -276,7 +281,7 @@ export function Practice() {
           onChange={setConfig}
           onStart={() => {
             saveSetup(config);
-            prev.current = null;
+            prevByMode.current.clear();
             prevKey.current = null;
             setNotice(null);
             setSession(startSession(p.practice.sessionLength, 0, Date.now()));
@@ -347,7 +352,7 @@ export function Practice() {
           key={`${session.index}:${retry}:${regen}`}
           config={cfg}
           prefs={p}
-          prev={prev}
+          prev={previousOf(prevByMode.current, cfg.mode)}
           itemWeight={current.itemWeight}
           onGraded={(a: Attempt[]) => {
             recordAttempts(a);
