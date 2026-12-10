@@ -564,3 +564,14 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
   modes; after a progression question, Find read `previous.chord.degree` from it.
 - Practice now keeps one slot per mode (`exercises/previous.ts`), so each generator only
   sees its own question type. Guided practice and reviews are the sessions that mix modes.
+
+## Page height: svh, not dvh (fix-guided-scroll)
+
+- Owner: in portrait, entering guided practice left the page slightly scrollable although
+  everything fit; rotating there and back fixed it.
+- Likely cause: `min-height: 100dvh` on body and `.app`. With the browser toolbar hidden
+  (after scrolling Home), the next screen got the larger height; when the toolbar came
+  back, the page was a toolbar taller than the screen until a rotation recomputed it.
+- Now `100svh` (smallest viewport, toolbar shown), with `100vh` as a fallback: the page can
+  never be taller than the screen because of the toolbar; the background fills any gap.
+- Not reproducible in Playwright (no collapsing toolbar); verify on a phone via the preview.

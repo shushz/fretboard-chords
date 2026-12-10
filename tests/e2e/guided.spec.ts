@@ -23,7 +23,8 @@ function firstStepSolidBackup(): string {
       },
       correct: true,
       timeMs: 2000,
-      at: Date.now() - 3_600_000 + (j * 5 + i) * 10_000,
+      // seconds ago, so today (an hour ago is yesterday just after midnight: a warm-up first)
+      at: Date.now() - 30_000 + (j * 5 + i) * 1_000,
       sevenths: false,
     })),
   );
