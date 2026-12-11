@@ -11,6 +11,9 @@ import {
   requiredStrings,
 } from './logic';
 import { inReach } from '../../fretboard/anchors';
+import { windowIncluding } from '../../fretboard/regions';
+import { chooseVisibleRange } from '../../ui/fretboardGeometry';
+import { selectableKeys } from '../../theory/keys';
 import type { StringNum } from '../../fretboard/tuning';
 
 const p = DEFAULT_PREFERENCES;
@@ -161,5 +164,46 @@ describe('the root on 6/5 must be in reach of the shape', () => {
         expect(gradeFind(q, taps, 15, 4).correct).toBe(true);
       }
     }
+  });
+});
+
+describe('the roots on 6/5 that count are always on screen', () => {
+  // Reported: IV of A (D) on 2–4 with the root on 6, the board showing frets 3–9; the only
+  // D on string 6 is at 10 (window 4–8 + 2).
+  it('A · IV, strings 2–4, frets 4–8: the board shows fret 10', () => {
+    const q = generateFindQuestion(
+      {
+        ...defaultConfig('find', parseKeyName('A')!, p),
+        degrees: [3 as const],
+        stringSets: ['2-4' as const],
+        window: { start: 4, width: 5 },
+        tapRoot: true,
+        anchorStrings: [6 as const],
+      },
+      opts(),
+    )!;
+    expect(q.anchorString).toBe(6);
+    const roots = anchorFrets(q, 6, 15, 4);
+    expect(roots).toEqual([10]);
+    expect(chooseVisibleRange(q.region.window, 15, 388).to).toBeLessThan(10); // the old view
+    const r = chooseVisibleRange(windowIncluding(q.region.window, roots), 15, 388);
+    expect(r.from <= 10 && r.to >= 10).toBe(true);
+  });
+  it('in every key and window, at phone width', () => {
+    for (const k of selectableKeys(p.spelling))
+      for (let start = 0; start <= 11; start++) {
+        const q = generateFindQuestion(
+          {
+            ...defaultConfig('find', k, p),
+            window: { start, width: 5 },
+            tapRoot: true,
+          },
+          opts(),
+        );
+        if (!q?.anchorString) continue;
+        const roots = anchorFrets(q, q.anchorString, 15, 4);
+        const r = chooseVisibleRange(windowIncluding(q.region.window, roots), 15, 388);
+        for (const f of roots) expect(f >= r.from && f <= r.to, `${k.tonic} ${start}`).toBe(true);
+      }
   });
 });

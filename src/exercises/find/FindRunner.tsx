@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'preact/hooks';
 import { chordNumeral, chordSymbol } from '../../theory/chords';
 import { formatKey } from '../../theory/keys';
-import { formatStringSet, formatWindow, stringsOf } from '../../fretboard/regions';
+import { formatStringSet, formatWindow, stringsOf, windowIncluding } from '../../fretboard/regions';
 import { pairAnchors } from '../../fretboard/anchors';
 import { ANCHOR_STRINGS, numeralOptions, symbolOptions } from '../../prefs/model';
 import { fretted, matchVoicing } from '../../fretboard/voicings';
@@ -57,6 +57,12 @@ export function FindRunner(props: RunnerProps) {
           })),
         )
       : [];
+  // The board always shows the roots on 6/5 that count (or are hinted): a remembered or
+  // narrow window can leave them just past the frets that fit on screen.
+  const rootFrets = q.anchorString
+    ? anchorFrets(q, q.anchorString, maxFret, p.fretboard.maxSpan)
+    : hints.map((h) => h.fret);
+  const view = windowIncluding(q.region.window, rootFrets);
 
   return (
     <TapQuestion
@@ -73,6 +79,7 @@ export function FindRunner(props: RunnerProps) {
       }}
       chord={q.chord}
       region={q.region}
+      view={view}
       hints={hints}
       requiredStrings={requiredStrings(q)}
       // Where the root on 6/5 can count (window ± 2), lightly marked.

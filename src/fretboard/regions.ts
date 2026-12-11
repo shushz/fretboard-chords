@@ -38,6 +38,13 @@ export function windowEnd(w: FretWindow): number {
   return w.start + w.width - 1;
 }
 
+/** The smallest window holding `w` and every fret in `frets` (frets the board must show). */
+export function windowIncluding(w: FretWindow, frets: readonly number[]): FretWindow {
+  const lo = Math.min(w.start, ...frets);
+  const hi = Math.max(windowEnd(w), ...frets);
+  return { start: lo, width: hi - lo + 1 };
+}
+
 /**
  * Is `fret` inside the window? Open strings (fret 0) count as inside a window that starts at
  * fret 1: "frets 1–5" is first position, open strings included.
