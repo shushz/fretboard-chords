@@ -575,3 +575,12 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - Now `100svh` (smallest viewport, toolbar shown), with `100vh` as a fallback: the page can
   never be taller than the screen because of the toolbar; the background fills any gap.
 - Not reproducible in Playwright (no collapsing toolbar); verify on a phone via the preview.
+
+## Root on 6/5 always on screen (fix-anchor-visible)
+
+- Owner: a review asked IV of A on 2–4 with the root on 6, the board showing frets 3–9; the
+  only D on string 6 is at 10 (window 4–8 + 2). Guided windows sit around a shape, so it
+  hadn't shown up there; reviews reuse the remembered window.
+- The board's view is the window widened to the root frets that count
+  (`windowIncluding`, also used for the key-root hint in Tap a chord tone). At most 2 frets
+  wider, so it still fits a phone without scrolling.

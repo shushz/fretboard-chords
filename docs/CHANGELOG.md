@@ -58,3 +58,4 @@
 - Root on 6/5 (Find the chord, its guided challenge, the root hint and the explorer): the root must be in reach of the shape, within the max span (4 frets by default), so a root several frets from the triad no longer counts or gets asked.
 - Fix: guided practice (and reviews) could show an empty question when Find the chord came right after a question of another kind; each kind now only avoids repeating its own previous question.
 - Fix: on phones, a screen opened after scrolling Home (browser toolbar hidden) was a toolbar taller than the screen and could be scrolled for no reason; pages now fill the screen at its smallest height.
+- Fix: Find the chord with the root on 6/5 could leave the root just off screen (e.g. a review in a remembered window, frets 4–8 with the root at 10); the board now always shows the roots that count. The same for the root hint while answering.

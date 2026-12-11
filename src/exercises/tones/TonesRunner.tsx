@@ -7,7 +7,7 @@ import { feedback, playNote, revealSound, strum } from '../../audio/engine';
 import { chordNumeral, chordSymbol, toneForPitchClass } from '../../theory/chords';
 import { formatKey } from '../../theory/keys';
 import type { Role } from '../../theory/roles';
-import { formatStringSet } from '../../fretboard/regions';
+import { formatStringSet, windowIncluding } from '../../fretboard/regions';
 import { type StringNum, midiAt, pitchClassAt } from '../../fretboard/tuning';
 import { fretted } from '../../fretboard/voicings';
 import { numeralOptions, symbolOptions } from '../../prefs/model';
@@ -210,14 +210,7 @@ function TapRoleView(props: RunnerProps & { q: TapRoleQuestion }) {
   // The key-root hint: the key's root as a point to count from, preferably on a bass
   // string (see keyRootHint); the board widens to show it if needed.
   const rootHint = p.practice.tapKeyRoot ? keyRootHint(q, maxFret) : null;
-  const lo = q.window.start;
-  const hi = lo + q.window.width - 1;
-  const view = rootHint
-    ? {
-        start: Math.min(lo, rootHint.fret),
-        width: Math.max(hi, rootHint.fret) - Math.min(lo, rootHint.fret) + 1,
-      }
-    : q.window;
+  const view = rootHint ? windowIncluding(q.window, [rootHint.fret]) : q.window;
   const range = chooseVisibleRange(view, maxFret, vw);
   const numeral = chordNumeral(q.chord, numeralOptions(p));
   const chordMidis = () => {
