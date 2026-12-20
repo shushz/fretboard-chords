@@ -53,7 +53,7 @@ export const MODES: ModeDef[] = [
     name: 'Progression walk',
     description: 'Find each chord of a real progression, staying close to the last one',
     Runner: ProgressionRunner,
-    help: 'A real progression (e.g. i–iv–V–i) is played chord by chord: find each one, ideally close to the one before (it stays dimmed on the board). Shapes in or within 2 frets of the dashed region count. At the end you hear the progression as you played it. Tempo mode gives you a few beats per chord.',
+    help: 'A real progression (e.g. i–iv–V–i) is played chord by chord: find each one, ideally close to the one before (it stays dimmed on the board). Shapes in or within 2 frets of the dashed region count. At the end you hear the progression as you played it. Tempo mode gives you a few beats per chord after the first: the first chord is untimed, to get your bearings.',
     SetupExtras: ProgressionSetup,
   },
   {

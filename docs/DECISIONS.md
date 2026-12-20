@@ -584,3 +584,15 @@ Format: **date — decision.** Why. Alternatives. How to change it (preference n
 - The board's view is the window widened to the root frets that count
   (`windowIncluding`, also used for the key-root hint in Tap a chord tone). At most 2 frets
   wider, so it still fits a phone without scrolling.
+
+## Tempo mode: the first chord is untimed (fix-tempo-first-untimed)
+
+- Owner: in time, the first chord is far harder than the rest, especially when it isn't I.
+- Steps to answer: the first chord = read key, string set and frets, get your bearings,
+  work out the chord, find a shape. Each later chord = work out the next chord, move from
+  the shape held. Only the first has the orientation step.
+- Considered: show I faded (owner: an easy mode); an untimed orientation phase before the
+  progression (a progression starting on I would then be nearly free). Chosen: the first
+  chord untimed (`isTimedStep`), recorded without the `tempo` variant, so timed answers all
+  measure the same thing and every progression's timed part is comparable.
+- Guided "in time" targets use progressions with the target chord after the first.

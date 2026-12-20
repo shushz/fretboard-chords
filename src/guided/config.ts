@@ -88,13 +88,17 @@ function configOnce(t: Target, p: Preferences, rand: () => number): PracticeConf
     case 'nameChord':
       return { ...base, variant: undefined };
     case 'progression': {
-      const progs = progressionsFor(t.keyMode).filter((pr) => pr.degrees.includes(t.degree));
+      // In time, the first chord is untimed: the target must come later in the progression.
+      const tempo = t.variant === 'tempo';
+      const progs = progressionsFor(t.keyMode).filter((pr) =>
+        pr.degrees.slice(tempo ? 1 : 0).includes(t.degree),
+      );
       const prog = pick(progs.length ? progs : progressionsFor(t.keyMode), rand);
       return {
         ...base,
         degrees: [...prog.degrees],
         variant: prog.id,
-        tempo: t.variant === 'tempo',
+        tempo,
         window: around(0),
       };
     }

@@ -52,5 +52,13 @@ test('tempo mode times out', async ({ page }) => {
   await page.getByRole('radio', { name: /Progression walk/ }).click();
   await page.getByRole('switch', { name: /Tempo mode/ }).check();
   await page.getByRole('button', { name: /^Start/ }).click();
+  // the first chord is untimed: no time-out, and no beat bar
+  await expect(page.locator('.prompt-hint')).toContainText('untimed');
+  await page.waitForTimeout(1000);
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.locator('.tempo-bar')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await page.getByRole('button', { name: 'Next chord' }).click();
+  // from the second chord on, the beat counts
   await expect(page.getByRole('status')).toContainText("Time's up", { timeout: 3000 });
 });

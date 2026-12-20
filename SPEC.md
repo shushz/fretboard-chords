@@ -187,7 +187,10 @@ and the item it tested (see §6).
    the region, ideally close to the previous one. Built-in progressions:
    - Major: I–vi–ii–V, I–IV–V–I, ii–V–I, I–V–vi–IV, vi–IV–I–V
    - Minor: i–iv–V–i, i–bVI–bVII–i, i–bVII–bVI–V, iiø–V–i, i–iv–bVII–bIII
-   - Optional tempo mode (find each chord within a beat count).
+   - Optional tempo mode (find each chord within a beat count). The first chord is untimed
+     (a cold start: get your bearings in the key, strings and frets) and recorded as an
+     ordinary answer; the timer starts with the second, so every timed answer is the same
+     task: work out the next chord and move to it from the last shape.
 6. **Name the chord** (secondary) — "In E♭m, what is iv?" → multiple choice (A♭m among
    plausible distractors, including enharmonic mis-spellings like G#m). Reverse:
    "A♭m is which degree in E♭m?" Typed answer variant later.
