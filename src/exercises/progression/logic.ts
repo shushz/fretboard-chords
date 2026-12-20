@@ -56,7 +56,19 @@ export interface ProgressionQuestion {
   accepted: Voicing[][];
 }
 
-/** `tempo`: answered against the beat (tempo mode), recorded as its own variant. */
+/**
+ * Tempo mode times every chord but the first. The first is a cold start (read the key,
+ * string set and frets, get your bearings, work out the chord); each later one is the same
+ * task (work out the next chord, move from the shape you hold), so only those are timed.
+ */
+export function isTimedStep(step: number, tempo: boolean): boolean {
+  return tempo && step > 0;
+}
+
+/**
+ * `tempo`: tempo mode; its timed steps (`isTimedStep`) are recorded as their own variant,
+ * the untimed first chord as an ordinary answer.
+ */
 export function stepItem(q: ProgressionQuestion, step: number, tempo = false): Item {
   const c = q.chords[step];
   return {
@@ -67,7 +79,7 @@ export function stepItem(q: ProgressionQuestion, step: number, tempo = false): I
     stringSet: q.region.stringSet,
     inversion: '*',
     anchor: null,
-    ...(tempo ? { variant: 'tempo' } : {}),
+    ...(isTimedStep(step, tempo) ? { variant: 'tempo' } : {}),
   };
 }
 

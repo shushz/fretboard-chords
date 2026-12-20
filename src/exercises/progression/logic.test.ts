@@ -12,6 +12,7 @@ import {
   gradeStep,
   progressionsFor,
   stepItem,
+  isTimedStep,
 } from './logic';
 
 const p = DEFAULT_PREFERENCES;
@@ -81,6 +82,18 @@ describe('mode 5: progression walk', () => {
       { start: 5, width: 6 },
       { start: 4, width: 6 },
     ]);
+  });
+  it('tempo mode: the first chord is untimed and recorded as an ordinary answer', () => {
+    const q = generateProgressionQuestion(
+      { ...defaultConfig('progression', parseKeyName('C')!, p), variant: 'ii-V-I' },
+      opts(),
+    )!;
+    expect(isTimedStep(0, true)).toBe(false);
+    expect(isTimedStep(1, true)).toBe(true);
+    expect(isTimedStep(1, false)).toBe(false);
+    expect(stepItem(q, 0, true).variant).toBeUndefined();
+    expect(stepItem(q, 1, true).variant).toBe('tempo');
+    expect(stepItem(q, 2, true).variant).toBe('tempo');
   });
   it('tempo limit', () => {
     expect(beatLimitMs(60, 4)).toBe(4000);

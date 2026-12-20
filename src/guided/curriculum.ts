@@ -240,7 +240,7 @@ function challenges(
     t(
       'challenge-tempo',
       'Challenge: progressions in time',
-      'The progression walk against the beat: a few beats per chord.',
+      'The progression walk against the beat: a few beats per chord after the first (untimed).',
       targets('progression', keyMode, degrees, s, { variant: 'tempo' }),
       { optional: true },
     ),

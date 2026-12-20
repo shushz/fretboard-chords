@@ -20,6 +20,7 @@ import {
   gradeStep,
   type Progression,
   progressionChoices,
+  isTimedStep,
   stepItem,
   stepStrings,
 } from './logic';
@@ -54,7 +55,9 @@ export function ProgressionRunner(props: RunnerProps) {
   const prevVoicing = step > 0 ? played.current[step - 1] : null;
   const chord = q.chords[step];
   const last = step === q.chords.length - 1;
-  const limit = config.tempo ? beatLimitMs(p.practice.tempoBpm, p.practice.tempoBeats) : undefined;
+  const limit = isTimedStep(step, !!config.tempo)
+    ? beatLimitMs(p.practice.tempoBpm, p.practice.tempoBeats)
+    : undefined;
 
   const strip = (
     <div class="prog-strip" aria-label="Progression">
@@ -112,7 +115,9 @@ export function ProgressionRunner(props: RunnerProps) {
         sub: `${formatStringSet(q.region.stringSet)} · ${formatWindow(q.region.window)}`,
         hint: prevVoicing
           ? `Stay close to the ${numerals[step - 1]} (dimmed).`
-          : 'Find the first chord.',
+          : config.tempo
+            ? 'Find the first chord, untimed: the beat starts with the next one.'
+            : 'Find the first chord.',
       }}
       chord={chord}
       region={q.region}
@@ -209,7 +214,7 @@ export function ProgressionSetup(props: {
       />
       <Toggle
         label="Tempo mode"
-        hint={`${p.practice.tempoBeats} beats at ${p.practice.tempoBpm} BPM per chord`}
+        hint={`${p.practice.tempoBeats} beats at ${p.practice.tempoBpm} BPM per chord after the first`}
         checked={!!c.tempo}
         onChange={(tempo) => props.onChange({ ...c, tempo })}
       />
